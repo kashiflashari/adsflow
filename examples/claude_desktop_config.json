@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "adflow": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "adflow.server"],
+      "env": {
+        "META_ACCESS_TOKEN": "your_token_here",
+        "ANTHROPIC_API_KEY": "your_key_here"
+      }
+    }
+  }
+}

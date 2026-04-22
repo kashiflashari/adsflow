@@ -1,0 +1,33 @@
+plan_name: test-clean
+platform: meta
+account_id: act_123456789
+
+budget_policy:
+  daily_cap: 500.00
+  lifetime_cap: 15000.00
+  currency: USD
+
+campaigns:
+  - name: "Test Campaign"
+    objective: conversions
+    adsets:
+      - name: "Test AdSet"
+        daily_budget: 50.00
+        targeting:
+          age_min: 25
+          age_max: 54
+          geos: ["US"]
+          interests: ["fitness"]
+        ads:
+          - name: "Test Ad"
+            creative_ref: hero
+
+creatives:
+  hero:
+    type: image
+    image_path: ../../../examples/assets/hero-1200x628.png
+    primary_text: "Transform your fitness journey"
+    headline: "Start Today"
+    description: "Free trial available"
+    call_to_action: LEARN_MORE
+    url: "https://example.com/landing?utm_source=meta"

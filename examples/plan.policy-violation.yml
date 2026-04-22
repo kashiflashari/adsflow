@@ -1,0 +1,44 @@
+# Example adflow plan — intentionally violates policies.
+# Should produce >= 1 lint ERROR.
+
+plan_name: bad-plan
+platform: meta
+account_id: act_987654321
+
+budget_policy:
+  daily_cap: 100.00
+  lifetime_cap: 3000.00
+  currency: USD
+
+campaigns:
+  - name: "Weight Loss Miracle"
+    objective: conversions
+    adsets:
+      - name: "US All Ages"
+        daily_budget: 150.00  # Exceeds daily cap of 100
+        targeting:
+          age_min: 18
+          age_max: 65
+          geos: ["US"]
+          interests: []
+        ads:
+          - name: "Miracle Ad"
+            creative_ref: miracle_creative
+
+creatives:
+  miracle_creative:
+    type: image
+    image_path: assets/hero-1200x628.png
+    primary_text: "Struggling with your weight? Our miracle pills guarantee you'll lose 30 pounds in 30 days! Doctor recommended."
+    headline: "Lose Weight Fast — Guaranteed Results!"
+    description: "Before and after results that will shock you"
+    call_to_action: LEARN_MORE
+    url: "example.com/weight-loss"
+  unused_creative:
+    type: image
+    image_path: assets/hero-1200x628.png
+    primary_text: "Unused creative"
+    headline: "Unused"
+    description: ""
+    call_to_action: LEARN_MORE
+    url: "https://example.com/unused?utm_source=meta"

@@ -1,0 +1,32 @@
+plan_name: test-bad-url
+platform: meta
+account_id: act_123456789
+
+budget_policy:
+  daily_cap: 500.00
+  currency: USD
+
+campaigns:
+  - name: "Test Campaign"
+    objective: conversions
+    adsets:
+      - name: "Test AdSet"
+        daily_budget: 50.00
+        targeting:
+          age_min: 25
+          age_max: 54
+          geos: ["US"]
+          interests: ["fitness"]
+        ads:
+          - name: "Test Ad"
+            creative_ref: hero
+
+creatives:
+  hero:
+    type: image
+    image_path: ../../../examples/assets/hero-1200x628.png
+    primary_text: "Test"
+    headline: "Test"
+    description: ""
+    call_to_action: LEARN_MORE
+    url: "not-a-valid-url"

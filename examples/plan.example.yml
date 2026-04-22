@@ -1,0 +1,47 @@
+# Example adflow plan — lints clean.
+# This is a realistic Meta campaign targeting US adults interested in fitness.
+
+plan_name: q1-acquisition
+platform: meta
+account_id: act_123456789
+
+budget_policy:
+  daily_cap: 500.00
+  lifetime_cap: 15000.00
+  currency: USD
+
+campaigns:
+  - name: "Q1 Acquisition - Cold"
+    objective: conversions
+    adsets:
+      - name: "US 25-54 Interest"
+        daily_budget: 50.00
+        targeting:
+          age_min: 25
+          age_max: 54
+          geos: ["US"]
+          interests: ["fitness", "health"]
+        ads:
+          - name: "Hero Image v1"
+            creative_ref: hero_v1
+
+      - name: "US 25-54 Broad"
+        daily_budget: 75.00
+        targeting:
+          age_min: 25
+          age_max: 54
+          geos: ["US"]
+          interests: ["wellness", "nutrition"]
+        ads:
+          - name: "Hero Image v2"
+            creative_ref: hero_v1
+
+creatives:
+  hero_v1:
+    type: image
+    image_path: assets/hero-1200x628.png
+    primary_text: "Transform your fitness journey with our app."
+    headline: "Start Today"
+    description: "Free trial available"
+    call_to_action: LEARN_MORE
+    url: "https://example.com/landing?utm_source=meta&utm_campaign=q1-acquisition"
